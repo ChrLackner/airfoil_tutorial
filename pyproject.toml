@@ -1,0 +1,17 @@
+[build-system]
+requires = [ "setuptools>=60", "wheel", "setuptools-scm>=8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airfoil_tutorial"
+dynamic = ["version"]
+dependencies = ["platformdirs"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = {attr = "airfoil_tutorial.__version__"}
+
+[project.scripts]
+airfoil_tutorial = "airfoil_tutorial.__main__:main"
